@@ -320,7 +320,7 @@ function BookingDemo() {
             <dt className="text-muted-foreground">Barber</dt><dd className="font-semibold">{barber}</dd>
             <dt className="text-muted-foreground">Service</dt><dd className="font-semibold">{service}</dd>
             <dt className="text-muted-foreground">Date</dt><dd className="font-semibold">{fullDate}</dd>
-            <dt className="text-muted-foreground">Time</dt><dd className="font-semibold">{timeLabel(time)} · {duration} min</dd>
+            <dt className="text-muted-foreground">Time</dt><dd className="font-semibold">{timeLabel(time)} to {timeLabel(time + duration)} · {duration} min</dd>
           </dl>
           <button className="primary-button w-full justify-center" type="button" onClick={() => { setConfirmed(false); setTime(null); }}>Book another demo appointment</button>
           <p className="text-xs text-muted-foreground">The selected time is now marked unavailable in this demo session.</p>
@@ -355,7 +355,8 @@ function BookingDemo() {
             <legend className="text-sm font-bold">Choose available time</legend>
             {canChoose ? (
               <>
-                <p className="mt-2 text-sm text-muted-foreground">{fullDate} · Eastern time · Sample availability</p>
+                <p className="mt-2 text-sm text-muted-foreground">{fullDate} · Eastern time · {duration} min service</p>
+                <p className="mt-1 text-xs text-muted-foreground">Only times with a full {duration}-minute opening can be selected.</p>
                 <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Available</span>
                   <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-zinc-500" /> Booked or overlapping</span>
@@ -375,7 +376,7 @@ function BookingDemo() {
           {canConfirm && time !== null && (
             <div className="mt-5 rounded-xl border border-border bg-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div><p className="font-semibold">{service} with {barber}</p><p className="mt-1 text-sm text-muted-foreground">{fullDate}, {timeLabel(time)} · {duration} min</p></div>
+                <div><p className="font-semibold">{service} with {barber}</p><p className="mt-1 text-sm text-muted-foreground">{fullDate}, {timeLabel(time)} to {timeLabel(time + duration)} · {duration} min</p></div>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">In the live version, customers would provide their contact details here. This preview uses a sample customer and does not collect personal information.</p>
             </div>
