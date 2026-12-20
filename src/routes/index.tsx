@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Instagram, MapPin, Menu, Phone, Scissors, X } from "lucide-react";
 
 const PHONE = "(908) 540-2337";
@@ -40,6 +40,11 @@ const gallery = Array.from({ length: 8 }, (_, i) => ({
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (window.location.hash !== "#booking") return;
+    const frame = window.requestAnimationFrame(() => document.getElementById("booking")?.scrollIntoView({ block: "start", behavior: "instant" }));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -276,8 +281,8 @@ function timeLabel(minutes: number) {
 type DemoBooking = { barber: string; date: string; start: number; end: number };
 
 function BookingDemo() {
-  const [service, setService] = useState("");
-  const [barber, setBarber] = useState("");
+  const [service, setService] = useState("Haircut");
+  const [barber, setBarber] = useState("Denny");
   const [date, setDate] = useState(() => demoDate(1));
   const [time, setTime] = useState<number | null>(null);
   const [confirmed, setConfirmed] = useState(false);
